@@ -1,0 +1,123 @@
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: pc1-red-a
+spec:
+  config: |
+    {
+      "cniVersion": "0.3.1",
+      "name": "pc1-red-a",
+      "type": "bridge",
+      "bridge": "br-red-a",
+      "ipam": {
+        "type": "static",
+        "addresses": [
+          { "address": "192.168.1.10/24" }
+        ],
+        "routes": [
+            { "dst": "10.0.0.0/16", "gw": "192.168.1.1" },
+            { "dst": "192.168.0.0/16", "gw": "192.168.1.1" }
+        ]
+      }
+    }
+
+---
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: pc2-red-b
+spec:
+  config: |
+    {
+      "cniVersion": "0.3.1",
+      "name": "pc2-red-b",
+      "type": "bridge",
+      "bridge": "br-red-b",
+      "ipam": {
+        "type": "static",
+        "addresses": [
+          { "address": "192.168.2.10/24" }
+        ],
+        "routes": [
+            { "dst": "10.0.0.0/16", "gw": "192.168.2.1" },
+            { "dst": "192.168.0.0/16", "gw": "192.168.2.1" }
+        ]
+      }
+    }
+
+---
+
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: pc3-red-c
+spec:
+  config: |
+    {
+      "cniVersion": "0.3.1",
+      "name": "pc3-red-c",
+      "type": "bridge",
+      "bridge": "br-red-c",
+      "ipam": {
+        "type": "static",
+        "addresses": [
+          { "address": "192.168.3.10/24" }
+        ],
+        "routes": [
+            { "dst": "10.0.0.0/16", "gw": "192.168.3.1" },
+            { "dst": "192.168.0.0/16", "gw": "192.168.3.1" }
+        ]
+      }
+    }
+
+---
+
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: pc4-red-d
+spec:
+  config: |
+    {
+      "cniVersion": "0.3.1",
+      "name": "pc4-red-d",
+      "type": "bridge",
+      "bridge": "br-red-d",
+      "ipam": {
+        "type": "static",
+        "addresses": [
+          { "address": "192.168.4.10/24" }
+        ],
+        "routes": [
+            { "dst": "10.0.0.0/16", "gw": "192.168.4.1" },
+            { "dst": "192.168.0.0/16", "gw": "192.168.4.1" }
+        ]
+      }
+    }
+
+---
+
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: server
+spec:
+  config: |
+    {
+      "cniVersion": "0.3.1",
+      "name": "server",
+      "type": "bridge",
+      "bridge": "br-server",
+      "ipam": {
+        "type": "static",
+        "addresses": [
+          { "address": "10.0.0.2/24" }
+        ],
+        "routes": [
+            { "dst": "10.0.0.0/16", "gw": "10.0.0.1" },
+            { "dst": "192.168.0.0/16", "gw": "10.0.0.1" }
+        ]
+      }
+    }
+
+
